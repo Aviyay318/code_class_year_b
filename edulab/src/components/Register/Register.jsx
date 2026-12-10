@@ -12,13 +12,16 @@ function Register() {
     const [password, setPassword] = useState("");
 
     const register = (e) => {
-
-        e.preventDefault();
-
-        axios.get("http://localhost:8080/users/hello")
-            .then(response => {
-                console.log(response.data);
-            });
+     e.preventDefault();
+     axios.post("http://localhost:8080/users/register", {
+         firstname ,lastname ,email,age,phone,password
+     }).then(
+         response => {
+             if (response.data!==null){
+                 console.log(response.data);
+             }
+         }
+     )
     }
 
     return (
@@ -63,6 +66,16 @@ function Register() {
                         max={130}
                         value={age}
                         onChange={e => setAge(e.target.value)}
+                    />
+                </label>
+
+                <label>
+                    אמייל
+
+                    <input
+                        type="text"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
                     />
                 </label>
 
