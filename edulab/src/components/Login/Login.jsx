@@ -11,7 +11,7 @@ function Login() {
     const navigate = useNavigate();
 
     const login = () => {
-      axios.post("http://localhost:8000/login", {
+      axios.post("http://localhost:8080/users/login", {
           email,password
       }).then(response => {
           if (response.data!==null){

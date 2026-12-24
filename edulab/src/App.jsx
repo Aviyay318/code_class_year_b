@@ -6,6 +6,8 @@ import {BrowserRouter, Route, Routes} from "react-router-dom";
 import Login from "./components/Login/Login.jsx";
 import {useEffect, useState} from "react";
 import HomePage from "./components/HomePage/HomePage.jsx";
+import Cinema from "./components/Cinema/Cinema.jsx";
+import Navbar from "./components/Navbar/Navbar.jsx";
 
 
 function App() {
@@ -27,7 +29,7 @@ const[seconds,setSeconds]=useState(null);
         {/*}*/}
         {/*<button onClick={()=>setSeconds(10)}>start</button>*/}
         <BrowserRouter>
-
+         <Navbar />
 
 
             <Routes>
@@ -36,6 +38,7 @@ const[seconds,setSeconds]=useState(null);
                 <Route path={"/todolist"} element={<ToDoList/>}/>
                 <Route path={"/tictactoe"} element={<TicTacToe/>} />
                 <Route path={"/homepage"} element={<HomePage />}/>
+                <Route path={"/cinema"} element={<Cinema/>} />
             </Routes>
         </BrowserRouter>
     </>
