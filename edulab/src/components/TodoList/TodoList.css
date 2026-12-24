@@ -1,57 +1,210 @@
-h1 {
-    color: #333;
-    margin-bottom: 20px;
+
+
+div:has(> input[placeholder="enter task"]) {
+    width: min(92%, 680px);
+    margin: 45px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 24px;
+    box-shadow: 0 10px 35px rgba(25, 36, 77, 0.08);
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px;
+
+    box-sizing: border-box;
+    direction: ltr;
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) > h1 {
+    grid-column: 1 / -1;
+    color: #19244d;
+    font-size: 36px;
+    font-weight: 700;
+    margin: 0 0 18px;
+    text-align: center;
+    letter-spacing: -1px;
+}
+
+
+
+div:has(> input[placeholder="enter task"]) > input {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 12px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #f8fafc;
+    color: #1e293b;
+    font-size: 16px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.2s;
+}
+
+div:has(> input[placeholder="enter task"]) > input:focus {
+    border-color: #2563eb;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) button {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) > button {
+    height: 50px;
+    min-width: 95px;
+    background: #2563eb;
+    color: white;
+}
+
+div:has(> input[placeholder="enter task"]) > button:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+div:has(> input[placeholder="enter task"]) > button:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) > h2 {
+    grid-column: 1 / -1;
+    text-align: left;
+    color: #334155;
+    font-size: 22px;
+    font-weight: 600;
+    margin: 20px 0 5px;
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) > ol {
+    grid-column: 1 / -1;
+    list-style: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+
+
+div:has(> input[placeholder="enter task"]) li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 16px;
+    margin: 0;
+
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+
+    color: #334155;
+    font-size: 16px;
+    font-weight: 500;
+    text-align: left;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) li button:first-of-type {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+div:has(> input[placeholder="enter task"]) li button:first-of-type:hover {
+    background: #2563eb;
+    color: white;
+}
+
+
+
+div:has(> input[placeholder="enter task"]) li button:last-of-type {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+div:has(> input[placeholder="enter task"]) li button:last-of-type:hover {
+    background: #dc2626;
+    color: white;
+}
+
+
+
+
+div:has(> input[placeholder="enter task"]) > div {
+    grid-column: 1 / -1;
+    background: #f8fafc;
+    color: #94a3b8;
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+    padding: 30px 15px;
     text-align: center;
 }
 
-input {
-    padding: 10px;
-    border: 2px solid #bbb;
-    border-radius: 8px;
-    width: 250px;
-    font-size: 16px;
-}
 
-button {
-    padding: 10px 14px;
-    margin: 5px;
-    border: none;
-    background: #4a90e2;
-    color: white;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-    transition: 0.2s;
-}
-button:disabled {
-    background: #cccccc;
-    color: #666666;
-    cursor: not-allowed;
-    opacity: 0.6;
-}
 
-button:hover {
-    background: #357ac9;
-}
 
-ul {
-    list-style: none;
-    padding: 0;
-    margin-top: 20px;
-}
+@media (max-width: 480px) {
 
-li {
-    background: #fff;
-    margin: 10px auto;
-    padding: 12px;
-    width: 300px;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-}
+    div:has(> input[placeholder="enter task"]) {
+        width: 94%;
+        margin: 25px auto;
+        padding: 18px;
+        gap: 10px;
+    }
 
-li span {
-    font-size: 16px;
+    div:has(> input[placeholder="enter task"]) > h1 {
+        font-size: 28px;
+    }
+
+    div:has(> input[placeholder="enter task"]) li {
+        padding: 10px;
+        gap: 6px;
+        font-size: 14px;
+    }
+
+    div:has(> input[placeholder="enter task"]) button {
+        padding: 9px 10px;
+        font-size: 13px;
+    }
+
+    div:has(> input[placeholder="enter task"]) > button {
+        min-width: 65px;
+    }
 }

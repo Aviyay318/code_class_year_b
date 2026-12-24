@@ -1,0 +1,77 @@
+.simple-home-page {
+    width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+}
+
+.simple-home-page > h1 {
+    font-size: 44px;
+    color: #19244d;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 30px;
+}
+
+.home-info {
+    max-width: 1000px;
+    margin: 0 auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    direction: rtl;
+    padding: 10px 20px;
+}
+
+.home-welcome {
+    text-align: right;
+}
+
+.home-welcome h2 {
+    color: #19244d;
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 10px;
+}
+
+.home-welcome p {
+    color: #64748b;
+    font-size: 17px;
+}
+
+.home-clock {
+    text-align: center;
+}
+
+.home-clock h2 {
+    color: #19244d;
+    font-size: 34px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    direction: ltr;
+    margin: 0 0 10px;
+}
+
+.home-clock p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+@media (max-width: 550px) {
+
+    .simple-home-page > h1 {
+        font-size: 32px;
+    }
+
+    .home-info {
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .home-welcome,
+    .home-clock {
+        text-align: center;
+    }
+}

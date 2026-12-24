@@ -1,13 +1,27 @@
 import { useState } from "react";
 import "../Register/Register.css";
+import {Link, useNavigate} from "react-router-dom";
+import axios from "axios";
 
 function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
 
-    const login = () => {
+    const navigate = useNavigate();
 
+    const login = () => {
+      axios.post("http://localhost:8000/login", {
+          email,password
+      }).then(response => {
+          if (response.data!==null){
+              if (response.data.successes){
+                  navigate("/homepage")
+              }else {
+                  alert("error")
+              }
+          }
+      })
     }
 
     return (
@@ -48,7 +62,7 @@ function Login() {
 
                 <p className="auth-footer">
                     עדיין אין לך חשבון?
-                    <span> להרשמה</span>
+                    <Link to={"/register"}> להרשמה</Link>
                 </p>
 
             </div>

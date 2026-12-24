@@ -1,61 +1,81 @@
-
-body {
-    margin: 0;
-    background-color: #f4f6fa;
-    font-family: Arial, sans-serif;
-}
-
-main {
-    min-height: 100vh;
+main:has(> table) {
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: flex-start;
     align-items: center;
-    gap: 20px;
+    gap: 15px;
+    padding: 20px 15px 30px;
 }
 
-h1 {
-    font-size: 42px;
+
+
+main:has(> table) h1 {
+    font-size: 36px;
     margin: 0;
-    color: #1e293b;
+    color: #19244d;
+    font-weight: 700;
 }
 
-h2 {
+
+
+main:has(> table) h2 {
     font-size: 24px;
     margin: 0;
+    color: #334155;
 }
 
-table {
+
+
+main:has(> table) table {
     border-collapse: collapse;
-    box-shadow: 0 8px 25px #00000020;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    margin: 5px 0;
 }
 
-td {
+
+
+main:has(> table) td {
     padding: 0;
     border: 3px solid #334155;
+    background-color: white;
 }
 
-td button {
+
+
+main:has(> table) td button {
     display: block;
     width: clamp(80px, 27vw, 140px);
     height: clamp(80px, 27vw, 140px);
     padding: 0;
-    border: 0;
+    margin: 0;
+    border: none;
+
+    background-color: transparent;
+
     font-size: 64px;
     font-weight: bold;
     cursor: pointer;
 }
 
-td button:hover {
+main:has(> table) td button:hover {
     box-shadow: inset 0 0 0 4px #dbeafe;
 }
 
-main > button {
+
+
+main:has(> table) > button {
     padding: 12px 30px;
-    border: 0;
-    border-radius: 8px;
-    background-color: #334155;
+    margin: 0;
+    border: none;
+    border-radius: 10px;
+    background-color: #19244d;
     color: white;
-    font-size: 18px;
+    font-size: 17px;
+    font-weight: 600;
     cursor: pointer;
+    transition: 0.2s;
+}
+
+main:has(> table) > button:hover {
+    background-color: #2563eb;
 }

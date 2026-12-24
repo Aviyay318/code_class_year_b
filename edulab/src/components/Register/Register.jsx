@@ -1,6 +1,7 @@
 import { useState } from "react";
 import axios from "axios";
 import "./Register.css";
+import {useNavigate} from "react-router-dom";
 
 function Register() {
 
@@ -11,6 +12,8 @@ function Register() {
     const [phone, setPhone] = useState("");
     const [password, setPassword] = useState("");
 
+    const navigate = useNavigate();
+
     const register = (e) => {
      e.preventDefault();
      axios.post("http://localhost:8080/users/register", {
@@ -18,7 +21,11 @@ function Register() {
      }).then(
          response => {
              if (response.data!==null){
-                 console.log(response.data);
+                 if (response.data.successes){
+                     navigate("/")
+                 }else {
+                     alert("error")
+                 }
              }
          }
      )
@@ -95,7 +102,15 @@ function Register() {
                     }
 
                 </label>
+                <label>
+                    סיסמא
 
+                    <input
+                        type="password"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                    />
+                </label>
                 <button type="submit">
                     הרשמה
                 </button>
