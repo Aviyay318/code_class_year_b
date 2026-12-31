@@ -8,7 +8,7 @@ import {useEffect, useState} from "react";
 import HomePage from "./components/HomePage/HomePage.jsx";
 import Cinema from "./components/Cinema/Cinema.jsx";
 import Navbar from "./components/Navbar/Navbar.jsx";
-
+import Cookie from "js-cookie";
 
 function App() {
 const[seconds,setSeconds]=useState(null);
@@ -21,6 +21,13 @@ const[seconds,setSeconds]=useState(null);
 //    return () => {clearTimeout(timerId)}
 // },[seconds])
 
+    const addMyCookie=()=>{
+        Cookie.set("token","1111")
+        alert(Cookie.get("token"))
+        Cookie.remove("token")
+    }
+
+
   return (
     <>
         {/*<h1>count down</h1>*/}
@@ -28,6 +35,9 @@ const[seconds,setSeconds]=useState(null);
         {/*    seconds!==null&&<p>{seconds}</p>*/}
         {/*}*/}
         {/*<button onClick={()=>setSeconds(10)}>start</button>*/}
+
+        {/*<button onClick={addMyCookie}> add cookie </button>*/}
+
         <BrowserRouter>
          <Navbar />
 

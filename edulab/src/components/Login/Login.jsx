@@ -2,6 +2,7 @@ import { useState } from "react";
 import "../Register/Register.css";
 import {Link, useNavigate} from "react-router-dom";
 import axios from "axios";
+import Cookie from "js-cookie";
 
 function Login() {
 
@@ -16,6 +17,7 @@ function Login() {
       }).then(response => {
           if (response.data!==null){
               if (response.data.successes){
+                  Cookie.set("token",response.data.token);
                   navigate("/homepage")
               }else {
                   alert("error")

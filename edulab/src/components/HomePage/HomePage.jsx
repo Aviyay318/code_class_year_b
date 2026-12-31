@@ -1,5 +1,7 @@
 import { useState, useEffect } from "react";
 import "./HomePage.css";
+import axios from "axios";
+import Cookie from "js-cookie";
 
 function HomePage() {
 
@@ -14,6 +16,20 @@ function HomePage() {
         return () => clearInterval(timer);
 
     }, []);
+
+    const getMyScore=()=>{
+        const token = Cookie.get("token");
+        axios.get("http://localhost:8080/users/getMyScores",{
+            headers:{token:token}
+        }).then(
+            response => {
+                if (response.data!==null){
+                    console.log(response.data);
+                }
+            }
+        )
+    }
+
 
     return (
 
@@ -47,7 +63,9 @@ function HomePage() {
                     </p>
 
                 </div>
-
+                <div>
+                    <button onClick={getMyScore}>get my score</button>
+                </div>
             </div>
 
         </main>
