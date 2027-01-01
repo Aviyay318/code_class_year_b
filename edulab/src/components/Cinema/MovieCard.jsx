@@ -1,8 +1,10 @@
 import "./Cinema.css"
+import {useNavigate} from "react-router-dom";
 
 function MovieCard({movie}) {
 
-    const BASE_IMG_PATH = "public/images"
+    const BASE_IMG_PATH = "/images"
+    const navigate = useNavigate();
 
     return(
         <div>
@@ -16,6 +18,7 @@ function MovieCard({movie}) {
                 <p>{movie.description}</p>
                 <p>{movie.genreName}</p>
                 <p>{movie.durationMinutes}</p>
+                <button onClick={()=>navigate(`/cinema/movies/${movie.id}`)}>screening</button>
             </div>
         </div>
     )

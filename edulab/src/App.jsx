@@ -9,6 +9,7 @@ import HomePage from "./components/HomePage/HomePage.jsx";
 import Cinema from "./components/Cinema/Cinema.jsx";
 import Navbar from "./components/Navbar/Navbar.jsx";
 import Cookie from "js-cookie";
+import MovieDetails from "./components/Cinema/MovieDetails.jsx";
 
 function App() {
 const[seconds,setSeconds]=useState(null);
@@ -49,6 +50,7 @@ const[seconds,setSeconds]=useState(null);
                 <Route path={"/tictactoe"} element={<TicTacToe/>} />
                 <Route path={"/homepage"} element={<HomePage />}/>
                 <Route path={"/cinema"} element={<Cinema/>} />
+                <Route path={"/cinema/movies/:movieId"} element={<MovieDetails />} />
             </Routes>
         </BrowserRouter>
     </>
